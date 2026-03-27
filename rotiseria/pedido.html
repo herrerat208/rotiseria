@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realizar Pedido - El Chunkis</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">El Chunkis</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="menu.html">Menú</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="promociones.html">Promociones</a></li>
+            <li><a href="testimonios.html">Testimonios</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="pedido.html" class="btn-pedido active">Pedir</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-container">
+        <h1>Realizar Pedido</h1>
+        <p class="subtitle">Completá el formulario y te contactaremos</p>
+
+        <form class="formulario-pedido">
+            
+            <section class="pedido-seccion">
+                <h2>Datos del Cliente</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="apellido">Apellido</label>
+                        <input type="text" id="apellido" name="apellido" required placeholder="Tu apellido">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefono">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefono" name="telefono" required placeholder="11-1234-5678">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                    </div>
+                </div>
+            </section>
+
+            <section class="pedido-seccion">
+                <h2>Método de Retiro</h2>
+                
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="retiro" value="local" required>
+                        <span class="radio-custom"></span>
+                        <div class="radio-content">
+                            <h3>Retiro en Local</h3>
+                            <p>Retirá tu pedido en Almirante Brown 3334
+                            </p>
+                        </div>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="retiro" value="domicilio">
+                        <span class="radio-custom"></span>
+                        <div class="radio-content">
+                            <h3>Entrega a Domicilio</h3>
+                            <p>Envío a tu domicilio (costo adicional)</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="form-group domicilio-fields" id="domicilio-fields" style="display: none;">
+                    <label for="direccion">Dirección de Entrega</label>
+                    <input type="text" id="direccion" name="direccion" placeholder="Calle, número, piso, depto">
+                </div>
+
+                <div class="form-group domicilio-fields" id="referencia-fields" style="display: none;">
+                    <label for="referencia">Referencia (opcional)</label>
+                    <input type="text" id="referencia" name="referencia" placeholder="Entre calles, puntos de referencia">
+                </div>
+            </section>
+
+            <section class="pedido-seccion">
+                <h2>Selección de Productos</h2>
+                <p class="seccion-desc">Seleccioná los productos que querés pedir</p>
+
+                <div class="productos-pedido">
+                    <div class="producto-item">
+                        <h3>Empanadas</h3>
+                        <div class="producto-selector">
+                            <select name="empanadas_tipo">
+                                <option value="">Seleccioná sabor</option>
+                                <option value="carne">Carne</option>
+                                <option value="pollo">Pollo</option>
+                                <option value="jamon queso">Jamón y Queso</option>
+                                <option value="verdura">Verdura</option>
+                                <option value="arabe">Árabe</option>
+                            </select>
+                            <input type="number" name="empanadas_cantidad" min="0" placeholder="Cant.">
+                        </div>
+                    </div>
+
+                    <div class="producto-item">
+                        <h3>Tartas</h3>
+                        <div class="producto-selector">
+                            <select name="tarta_tipo">
+                                <option value="">Seleccioná sabor</option>
+                                <option value="jamon queso">Jamón y Queso</option>
+                                <option value="verdura">Verdura</option>
+                                <option value="calabaza">Calabaza</option>
+                            </select>
+                            <input type="number" name="tarta_cantidad" min="0" placeholder="Cant.">
+                        </div>
+                    </div>
+
+                    <div class="producto-item">
+                        <h3>Pollos</h3>
+                        <div class="producto-selector">
+                            <select name="pollo_tipo">
+                                <option value="">Seleccioná tipo</option>
+                                <option value="spiedo">Pollo al Spiedo</option>
+                                <option value="disco">Pollo al Disco</option>
+                                <option value="marinado">Pollo Marinado</option>
+                                <option value="crema">Pollo a la Crema</option>
+                            </select>
+                            <input type="number" name="pollo_cantidad" min="0" placeholder="Cant.">
+                        </div>
+                    </div>
+
+                    <div class="producto-item">
+                        <h3>Milanesas</h3>
+                        <div class="producto-selector">
+                            <select name="milanesa_tipo">
+                                <option value="">Seleccioná tipo</option>
+                                <option value="chunkiana">Milanesa Chunkiana</option>
+                                <option value="carne">Milanesa de Carne</option>
+                                <option value="pollo">Milanesa de Pollo</option>
+                                <option value="napolitana">Milanesa Napolitana</option>
+                                     <option value="chun">Milanesa a la chun</option>
+                            </select>
+                            <input type="number" name="milanesa_cantidad" min="0" placeholder="Cant.">
+                        </div>
+                    </div>
+
+                    <div class="producto-item">
+                        <h3>Pastas</h3>
+                        <div class="producto-selector">
+                            <select name="pasta_tipo">
+                                <option value="">Seleccioná tipo</option>
+                                <option value="ravioles">Ravioles</option>
+                                <option value="noquis">Ñoquis</option>
+                                <option value="lasana">Lasaña</option>
+                                <option value="fideos">Fideos con Salsa Chunk</option>
+                                  <option value="arroz">Arroz con Salsa</option>
+                            </select>
+                            <input type="number" name="pasta_cantidad" min="0" placeholder="Cant.">
+                        </div>
+                    </div>
+
+                    <div class="producto-item">
+                        <h3>Guarniciones</h3>
+                        <div class="producto-selector">
+                            <select name="guarnicion_tipo">
+                                <option value="">Seleccioná tipo</option>
+                                <option value="papas fritas">Papas Fritas</option>
+                                <option value="ensalada">Ensalada</option>
+                                <option value="arroz">Arroz Blanco</option>
+                                <option value="papas espanolas">Papas Españolas</option>
+                                <option value="big">Big Papas</option>
+                            </select>
+                            <input type="number" name="guarnicion_cantidad" min="0" placeholder="Cant.">
+                        </div>
+                    </div>
+
+                    <div class="producto-item">
+                        <h3>Bebidas</h3>
+                        <div class="producto-selector">
+                            <select name="bebida_tipo">
+                                <option value="">Seleccioná bebida</option>
+                                <option value="gaseosa">Gaseosa 500ml</option>
+                                <option value="agua">Agua</option>
+                                <option value="jugo">Jugo Exprimido</option>
+                                <option value="paso de los Toros">Paso de los Toros</option>
+                                <option value=" fanta">Fanta/Sprite</option>
+                                <option value="expri">Exprimido de la Casa</option>
+                                <option value="fernet">Fernet</option>
+                                <option value="gancia">Gancia</option>
+                                <option value="negroni">Negroni</option>
+                                <option value="gin">Gin Tonic</option>
+                                <option value="pina">Piña Colada</option>
+                                <option value="cerveza">Cerveza Andes</option>
+                            </select>
+                            <input type="number" name="bebida_cantidad" min="0" placeholder="Cant.">
+                        </div>
+                    </div>
+
+                    <div class="producto-item">
+                        <h3>Postres</h3>
+                        <div class="producto-selector">
+                            <select name="postre_tipo">
+                                <option value="">Seleccioná postre</option>
+                                <option value="flan">Flan</option>
+                                <option value="gelatina">Gelatina</option>
+                                <option value="budin">Budín de Pan</option>
+                                <option value="selva negra">Selva Negra</option>
+                                <option value="flanchun">Flan Chunkiano</option>
+                                <option value="mace">Macedonia Chunkiana</option>
+                            </select>
+                            <input type="number" name="postre_cantidad" min="0" placeholder="Cant.">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pedido-seccion">
+                <h2>Observaciones</h2>
+                
+                <div class="form-group">
+                    <label for="observaciones">Comentarios adicionales (opcional)</label>
+                    <textarea id="observaciones" name="observaciones" rows="3" placeholder="Ej: Sin cebolla, bien cocido, timbre no funciona..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="pago">Forma de Pago</label>
+                    <select id="pago" name="pago" required>
+                        <option value="">Seleccioná forma de pago</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="debito">Tarjeta de Débito</option>
+                        <option value="credito">Tarjeta de Crédito</option>
+                        <option value="transferencia">Transferencia Bancaria</option>
+                        <option value="mercadopago">Mercado Pago</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="entrega">Fecha y Hora de Entrega/Retiro</label>
+                    <input type="datetime-local" id="entrega" name="entrega" required>
+                </div>
+            </section>
+
+            <div class="pedido-submit">
+                <button type="submit" class="btn-submit-pedido">Enviar Pedido</button>
+                <p class="pedido-aviso">Te contactaremos para confirmar tu pedido en menos de 30 minutos</p>
+            </div>
+
+        </form>
+
+        <div class="volver-container">
+            <a href="index.html" class="btn-volver">Volver al Inicio</a>
+        </div>
+    </div>
+
+    <script>
+        const radioRetiro = document.querySelectorAll('input[name="retiro"]');
+        const domicilioFields = document.getElementById('domicilio-fields');
+        const referenciaFields = document.getElementById('referencia-fields');
+
+        radioRetiro.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'domicilio') {
+                    domicilioFields.style.display = 'block';
+                    referenciaFields.style.display = 'block';
+                } else {
+                    domicilioFields.style.display = 'none';
+                    referenciaFields.style.display = 'none';
+                }
+            });
+        });
+
+        document.querySelector('.formulario-pedido').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const apellido = document.getElementById('apellido').value;
+            const telefono = document.getElementById('telefono').value;
+            const retiro = document.querySelector('input[name="retiro"]:checked')?.value;
+            const direccion = document.getElementById('direccion')?.value || '';
+            const pago = document.getElementById('pago').value;
+            const entrega = document.getElementById('entrega').value;
+            const observaciones = document.getElementById('observaciones').value;
+            
+            let totalProductos = 0;
+            const cantidades = document.querySelectorAll('input[type="number"]');
+            cantidades.forEach(input => {
+                totalProductos += parseInt(input.value) || 0;
+            });
+            
+            let mensaje = 'Pedido Realizado con Éxito!\n\n';
+            mensaje += 'Cliente: ' + nombre + ' ' + apellido + '\n';
+            mensaje += 'Teléfono: ' + telefono + '\n';
+            mensaje += 'Total de productos: ' + totalProductos + '\n';
+            mensaje += 'Retiro: ' + (retiro === 'local' ? 'En el local' : 'A domicilio') + '\n';
+            if(retiro === 'domicilio' && direccion) {
+                mensaje += 'Dirección: ' + direccion + '\n';
+            }
+            mensaje += 'Pago: ' + pago + '\n';
+            if(entrega) {
+                mensaje += 'Entrega: ' + entrega.replace('T', ' ') + '\n';
+            }
+            if(observaciones) {
+                mensaje += 'Observaciones: ' + observaciones + '\n';
+            }
+            mensaje += '\nNos pondremos en contacto contigo en menos de 30 minutos para confirmar tu pedido.\n\n';
+            mensaje += 'Gracias por elegir El Chunkis!';
+            
+            alert(mensaje);
+            
+            this.reset();
+            
+            domicilioFields.style.display = 'none';
+            referenciaFields.style.display = 'none';
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+    </script>
+
+</body>
+</html>
